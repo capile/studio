@@ -726,6 +726,27 @@ class Form implements ArrayAccess //, Iterator, Countable
         return null;
     }
 
+    public static function autoPost(string $url, array $data, array $options=[], bool $submit=true): string
+    {
+        $fo = $options + ['action'=>$url,'attributes'=>['id'=>'continue']];
+        if(!isset($options['fields'])) $options['fields'] = [];
+        foreach($data as $n=>$v){
+            $fo['fields'][$n]=['type'=>'hidden','id'=>$n,'value'=>$v];
+            S::$variables['form-field-f__'.$n]='$INPUT';
+            unset($n, $v);
+        }
+        self::$enableLimits=false;
+        $id = $fo['attributes']['id'];
+        $s = ''.new Form($fo).'<style type="text/css">#'.$id.'{opacity:0}</style><script>document.getElementById("'.$id.'").submit();</script>';
+
+        if($submit) {
+            S::output('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Redirecting...</title></head><body>'.$s.'</body></html>', 'text/html');
+            exit();
+        } else {
+            return $s;
+        }
+    }
+
     /**
      * Get current form values
      *

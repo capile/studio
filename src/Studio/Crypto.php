@@ -66,7 +66,7 @@ class Crypto
         } else if(is_string($type)) {
             $t = strtoupper($type);
             if(preg_match('/^(HS(HA)?)([0-9]+)$/', $t, $m)) {
-                return hash_hmac('sha'.$m[2], $str, $salt, !$encode);
+                return hash_hmac('sha'.$m[3], $str, $salt, !$encode);
             } else if(substr($t, 0, 2)==='RS') {
                 if(is_string($salt) && strpos($salt, '-----BEGIN')===false) {
                     $salt="-----BEGIN CERTIFICATE-----\n".strtr($salt, '-_', '+/')."\n-----END CERTIFICATE-----";
