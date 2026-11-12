@@ -30,7 +30,7 @@ use LogicException;
 class Server extends \OAuth2\Server
 {
     protected static $instance;
-    public static $metadata, $cfg, $cfgDefault=[
+    public static $base=null, $metadata, $cfg, $cfgDefault=[
         'unique_access_token'               => true,
         'use_jwt_access_tokens'             => false,
         'jwt_extra_payload_callable'        => null,
@@ -222,7 +222,7 @@ class Server extends \OAuth2\Server
 
     public static function metadata($useCache=true, $uri=null)
     {
-        if(!$uri) $uri = S::buildUrl(S::scriptName());
+        if(!$uri) $uri = S::buildUrl((!is_null(static::$base)) ?static::$base :S::scriptName());
         if(isset(static::$metadata) && static::$metadata['issuer']!=$uri) {
             static::$metadata = null;
         }

@@ -15,6 +15,7 @@ namespace Studio\OAuth2;
 use Studio as S;
 use Studio\Crypto;
 use Studio\Query\Api as QueryApi;
+use Studio\OAuth2\Server;
 use OAuth2\Encryption\Jwt as BaseJwt;
 use Exception;
 use InvalidArgumentException;
@@ -34,7 +35,7 @@ class Jwt extends BaseJwt
         if(($K=openssl_pkey_get_private($key)) && ($K=openssl_pkey_get_details($K))) {
             $header['kid']=S::compress64(md5(preg_replace('/[\s\n\r]+/', '', $K['key'])));
             if($k=array_search('executeJwksUri', Server::$routes)) {
-                $uri = S::buildUrl(S::scriptName());
+                $uri = S::buildUrl((!is_null(Server::$base)) ?Server::$base :S::scriptName());
                 if(!preg_match('#^(https?:|/)#', $k)) $k = $uri.'/'.urlencode($k);
                 $header['jku']=$k;
             }
@@ -46,7 +47,6 @@ class Jwt extends BaseJwt
         );
 
         $signing_input = implode('.', $segments);
-
         $signature = Crypto::sign($signing_input, $key, $algo);
         $segments[] = S::encodeBase64Url($signature);
 
