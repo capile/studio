@@ -28,7 +28,7 @@ class Tasks extends Model
         if(is_null(self::$worker)) self::$worker = S::salt(10);
         Cache::set('tasks/worker', self::$worker, self::$batchInterval * 1.1);
 
-        if(S_BACKGROUND && ($sleep=App::request('argv', 0)) && is_numeric($sleep) && $sleep>0) {
+        if(S_BACKGROUND && ($sleep=App::request('argv', '0')) && is_numeric($sleep) && $sleep>0) {
             if(S::$log) S::log('[INFO] Sleeping new worker for '.$sleep.' seconds...');
             sleep((int)$sleep);
         }
