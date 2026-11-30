@@ -2,8 +2,8 @@
 
 namespace OAuth2\TokenType;
 
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 
 /**
 * This is not yet supported!

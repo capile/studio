@@ -3,8 +3,8 @@
 namespace OAuth2\ClientAssertionType;
 
 use OAuth2\Storage\ClientCredentialsInterface;
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 use LogicException;
 
 /**

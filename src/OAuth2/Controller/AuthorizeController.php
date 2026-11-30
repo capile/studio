@@ -4,8 +4,8 @@ namespace OAuth2\Controller;
 
 use OAuth2\Storage\ClientInterface;
 use OAuth2\ScopeInterface;
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 use OAuth2\Scope;
 use InvalidArgumentException;
 

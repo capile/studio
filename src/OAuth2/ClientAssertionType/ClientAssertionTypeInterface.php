@@ -2,8 +2,8 @@
 
 namespace OAuth2\ClientAssertionType;
 
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 
 /**
  * Interface for all OAuth2 Client Assertion Types

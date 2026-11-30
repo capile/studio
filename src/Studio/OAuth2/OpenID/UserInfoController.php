@@ -1,19 +1,17 @@
 <?php
 
-namespace OAuth2\OpenID\Controller;
+namespace Studio\OAuth2\OpenID;
 
+use Studio as S;
 use OAuth2\Scope;
 use OAuth2\TokenType\TokenTypeInterface;
 use OAuth2\Storage\AccessTokenInterface;
 use OAuth2\OpenID\Storage\UserClaimsInterface;
 use OAuth2\Controller\ResourceController;
 use OAuth2\ScopeInterface;
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 
-/**
- * @see OAuth2\Controller\UserInfoControllerInterface
- */
 class UserInfoController extends ResourceController implements UserInfoControllerInterface
 {
     /**
@@ -52,6 +50,7 @@ class UserInfoController extends ResourceController implements UserInfoControlle
 
         $token = $this->getToken();
         $claims = $this->userClaimsStorage->getUserClaims($token['user_id'], $token['scope']);
+        S::log(__METHOD__, $token, $claims);
         // The sub Claim MUST always be returned in the UserInfo Response.
         // http://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse
         $claims += array(

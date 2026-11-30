@@ -7,8 +7,8 @@ use OAuth2\Storage\JwtBearerInterface;
 use OAuth2\Encryption\Jwt;
 use OAuth2\Encryption\EncryptionInterface;
 use OAuth2\ResponseType\AccessTokenInterface;
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 
 /**
  * The JWT bearer authorization grant implements JWT (JSON Web Tokens) as a grant type per the IETF draft.

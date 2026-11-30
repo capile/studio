@@ -3,8 +3,8 @@
 namespace OAuth2\GrantType;
 
 use OAuth2\ResponseType\AccessTokenInterface;
-use OAuth2\RequestInterface;
-use OAuth2\ResponseInterface;
+use Studio\OAuth2\RequestInterface;
+use Studio\OAuth2\ResponseInterface;
 
 /**
  * Interface for all OAuth2 Grant Types
