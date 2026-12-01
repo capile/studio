@@ -16,9 +16,6 @@ use Studio as S;
 use Studio\App;
 use Studio\Studio;
 use Studio\Cache;
-use Studio\OAuth2\Server;
-use OAuth2\Request;
-use OAuth2\Response;
 
 class User
 {

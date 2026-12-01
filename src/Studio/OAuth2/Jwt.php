@@ -15,7 +15,6 @@ namespace Studio\OAuth2;
 use Studio as S;
 use Studio\Crypto;
 use Studio\Query\Api as QueryApi;
-use Studio\OAuth2\Server;
 use OAuth2\Encryption\Jwt as BaseJwt;
 use Exception;
 use InvalidArgumentException;
