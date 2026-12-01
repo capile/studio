@@ -235,7 +235,7 @@ class Image {
         // Set up a blank canvas for our resized image (destination)
         $new=false;
         if(is_null($this->img)) {
-            $this->img = imagecreatetruecolor($width, $height);
+            $this->img = imagecreatetruecolor((int)$width, (int)$height);
             $new = true;
             $this->width=$width;
             $this->height=$height;
@@ -243,9 +243,9 @@ class Image {
             $this->y=$y;
         } else if($width!=$this->width || $height!=$this->height) {
             // if sizes are different than original size, resize image
-            $img = imagecreatetruecolor($width, $height);
+            $img = imagecreatetruecolor((int)$width, (int)$height);
             $new = true;
-            ImageCopyResampled($img, $this->img, $x, $y, $this->x, $this->y, $width, $height, $this->width, $this->height);
+            ImageCopyResampled($img, $this->img, (int)$x, (int)$y, (int)$this->x, (int)$this->y, (int)$width, (int)$height, (int)$this->width, (int)$this->height);
             $this->img=null;
             $this->img=$img;
         }
@@ -291,12 +291,12 @@ class Image {
                 $bgi=$bgfn($this->backgroundImage);
                 imagesettile($this->img, $bgi);
                 // Make the image repeat
-                imagefilledrectangle($this->img, 0, 0, $width, $height, IMG_COLOR_TILED);
+                imagefilledrectangle($this->img, 0, 0, (int)$width, (int)$height, IMG_COLOR_TILED);
             }
         }
         if(!is_null($this->src)) {
             // Resample the original image into the resized canvas we set up earlier
-            ImageCopyResampled($this->img, $this->src, $srcX, $srcY, $this->srcX, $this->srcY, $srcWidth, $srcHeight, $this->srcWidth, $this->srcHeight);
+            ImageCopyResampled($this->img, $this->src, (int)$srcX, (int)$srcY, (int)$this->srcX, (int)$this->srcY, (int)$srcWidth, (int)$srcHeight, (int)$this->srcWidth, (int)$this->srcHeight);
             $this->src=null;
             if(is_null($this->sharpen) && $this->resize && $this->type!='gif') {
                 $this->sharpen=true;
@@ -318,7 +318,7 @@ class Image {
                 );
                 $divisor = $sharpness;
                 $offset = 0;
-                imageconvolution($this->img, $sharpenMatrix, $divisor, $offset);
+                imageconvolution($this->img, $sharpenMatrix, (float)$divisor, (float)$offset);
             }
         }
 
@@ -329,20 +329,20 @@ class Image {
 
         if(isset($config['stroke'])) {
             $this->stroke=$config['stroke'];
-            imagesetthickness ($this->img, $config['stroke']);
+            imagesetthickness ($this->img, (int)$config['stroke']);
         }
         // Shapes and polylones
         if(isset($config['shape']) && is_array($config['shape'])) {
-            imagefilledpolygon($this->img, $config['shape'], count($config['shape'])*0.5, $this->color);
+            imagefilledpolygon($this->img, $config['shape'], (int)(count($config['shape'])*0.5), (int)$this->color);
         }
         // Shapes and polylones
         if(isset($config['line']) && is_array($config['line'])) {
-            imageline($this->img, $config['line'][0], $config['line'][1], $config['line'][2], $config['line'][3], $this->color);
+            imageline($this->img, (int)$config['line'][0], (int)$config['line'][1], (int)$config['line'][2], (int)$config['line'][3], (int)$this->color);
         }
 
         // Shapes and polylones
         if(isset($config['point']) && is_numeric($config['point'])) {
-            imagefilledellipse($this->img, $x, $y, $config['point'], $config['point'], $this->color);
+            imagefilledellipse($this->img, (int)$x, (int)$y, (int)$config['point'], (int)$config['point'], (int)$this->color);
         }
 
         if(isset($config['font'])) {
@@ -369,7 +369,7 @@ class Image {
                 $box= imagettfbbox ($this->fontSize, 0, $fontfile, $config['text']);
                 $tx-=$box[2];
             }
-            imagettftext($this->img, $this->fontSize, 0, $tx, $y , $this->color , $fontfile, $config['text']);
+            imagettftext($this->img, $this->fontSize, 0, (int)$tx, (int)$y, (int)$this->color, $fontfile, $config['text']);
         }
 
         if(isset($config['add']) && is_array($config['add'])) {
