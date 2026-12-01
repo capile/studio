@@ -3,14 +3,14 @@
 namespace Studio\OAuth2\OpenID;
 
 use Studio as S;
-use OAuth2\Scope;
 use OAuth2\TokenType\TokenTypeInterface;
 use OAuth2\Storage\AccessTokenInterface;
 use OAuth2\OpenID\Storage\UserClaimsInterface;
 use OAuth2\Controller\ResourceController;
-use OAuth2\ScopeInterface;
 use Studio\OAuth2\RequestInterface;
 use Studio\OAuth2\ResponseInterface;
+use Studio\OAuth2\ScopeInterface;
+use Studio\OAuth2\Scope;
 
 class UserInfoController extends ResourceController implements UserInfoControllerInterface
 {

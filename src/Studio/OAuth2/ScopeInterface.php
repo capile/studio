@@ -1,10 +1,8 @@
 <?php
 
-namespace OAuth2;
+namespace Studio\OAuth2;
 
 use OAuth2\Storage\ScopeInterface as ScopeStorageInterface;
-use Studio\OAuth2\RequestInterface;
-use Studio\OAuth2\ResponseInterface;
 
 /**
  * Class to handle scope implementation logic

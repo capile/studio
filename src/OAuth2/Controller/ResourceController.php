@@ -4,10 +4,10 @@ namespace OAuth2\Controller;
 
 use OAuth2\TokenType\TokenTypeInterface;
 use OAuth2\Storage\AccessTokenInterface;
-use OAuth2\ScopeInterface;
 use Studio\OAuth2\RequestInterface;
 use Studio\OAuth2\ResponseInterface;
-use OAuth2\Scope;
+use Studio\OAuth2\ScopeInterface;
+use Studio\OAuth2\Scope;
 
 /**
  * @see ResourceControllerInterface

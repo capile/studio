@@ -1,12 +1,10 @@
 <?php
 
-namespace OAuth2;
+namespace Studio\OAuth2;
 
 use InvalidArgumentException;
 use OAuth2\Storage\Memory;
 use OAuth2\Storage\ScopeInterface as ScopeStorageInterface;
-use Studio\OAuth2\RequestInterface;
-use Studio\OAuth2\ResponseInterface;
 
 /**
 * @see ScopeInterface
