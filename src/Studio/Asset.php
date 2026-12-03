@@ -576,7 +576,7 @@ class Asset
 
     public static function run(?string $url=null, ?string $root=null, ?bool $optimize=null, ?bool $outputToRoot=null): bool
     {
-        if(Studio::$cacheTimeout) S::cacheControl('public', Studio::$staticCache);
+        S::cacheControl((Studio::$private) ?'private' :'public', Studio::$staticCache ?? 0);
         if(is_null($url)) $url = S::scriptName();
         if(is_null($root)) $root = S_DOCUMENT_ROOT;
         if(is_file($root.$url)) {

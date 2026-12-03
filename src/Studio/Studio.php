@@ -208,7 +208,9 @@ class Studio
             self::$page = $E->id;
             $E->render();
             unset($E);
-            if(!self::$private && !S::get('cache-control') && static::$cacheTimeout) {
+            if(($c=S::get('cache-control')) || (self::$private && ($c='private'))) {
+                S::cacheControl($c, static::$cacheTimeout);
+            } else if(static::$cacheTimeout) {
                 S::cacheControl('public', static::$cacheTimeout);
             }
             return true;
