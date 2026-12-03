@@ -1750,7 +1750,7 @@ class Model implements ArrayAccess, Iterator, Countable
                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             }
             if(!$this->runEvent('before-save', $conn)) {
-                throw new AppException(array(S::t('Could not save %s.', 'exception'), $cn::label()));
+                throw new AppException(array(S::t('Could not before-save %s: %s', 'exception'), $cn::label(), $this->getPk()));
             }
             $trans = false;
             if ($beginTransaction) {
@@ -1775,7 +1775,7 @@ class Model implements ArrayAccess, Iterator, Countable
                 $m = 'update';
             }
             if(!$this->runEvent('before-'.$m, $conn)) {
-                throw new AppException(array(S::t('Could not '.$m.' record at %s.', 'exception'), $cn::label()));
+                throw new AppException(array(S::t('Could not before-'.$m.' record at %s: %s', 'exception'), $cn::label(), $this->getPk()));
             }
             if ($this->_delete) {
                 $m = 'delete';
@@ -1792,14 +1792,14 @@ class Model implements ArrayAccess, Iterator, Countable
                 $r = false;
             }
             if($r===false) {
-                throw new AppException(array(S::t('Could not '.$m.' record at %s.', 'exception'), $cn::label()));
+                throw new AppException(array(S::t('Could not '.$m.' record at %s: %s', 'exception'), $cn::label(), $this->getPk()));
             }
 
             if ($m==='delete' && !$this->_delete) {
                 $m = 'update';
             }
             if(!$this->runEvent('after-'.$m, $conn)) {
-                throw new AppException(array(S::t('Could not '.$m.' record at %s.', 'exception'), $cn::label()));
+                throw new AppException(array(S::t('Could not after-'.$m.' record at %s: %s', 'exception'), $cn::label(), $this->getPk()));
             }
 
             // Run dependencies
@@ -1841,22 +1841,20 @@ class Model implements ArrayAccess, Iterator, Countable
             }
             if($trans) {
                 if(!$cn::commitTransaction($trans, $conn, $this->_query)) {
-                    throw new AppException(array(S::t('Could not save %s.', 'exception'), $cn::label()));
+                    throw new AppException(array(S::t('Could not commit %s: %s', 'exception'), $cn::label(), $this->getPk()));
                 }
                 self::$transaction=$defaultTransaction;
             }
             if(!$this->runEvent('after-save', $conn)) {
-                throw new AppException(array(S::t('Could not save %s.', 'exception'), $cn::label()));
+                throw new AppException(array(S::t('Could not after-save %s: %s', 'exception'), $cn::label(), $this->getPk()));
             }
         } catch(Exception $e) {
-            S::log('[INFO] Error while saving '.get_class($this).': '.$e->getMessage().' '.$e);
-
-            $msg = ($e instanceof AppException)?($e->getMessage()):('');
-            if(!(substr($msg, 0, 1)=='<' && strpos(substr($msg, 0, 100), 's-i-msg'))) {
-                if($msg) $msg = "\n".S::t('Issues are', 'exception').":\n".$msg;
+            S::log('[INFO] Error while saving '.get_class($this).': '.$e->getMessage());
+            $msg = $e->getMessage();
+            if(!($e instanceof AppException) && !(substr($msg, 0, 1)=='<' && strpos(substr($msg, 0, 100), 's-i-msg'))) {
+                $msg = "\n".S::t('Issues are', 'exception').":\n".$msg;
                 $msg = array(S::t('Could not save %s.', 'exception').$msg, $cn::label());
             }
-
             if (isset($trans) && $trans) {
                 $cn::rollbackTransaction($trans, $conn, $this->_query);
                 self::$transaction=$defaultTransaction;

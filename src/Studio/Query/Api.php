@@ -329,7 +329,7 @@ class Api
             // try to fetch a new access_token based on the refresh token
             $R = $this->tokenRequest($n, ($c=$this->config('grant_type')) ?$c :'client_credentials', $exception);
 
-            if($R && isset($R['access_token'])) {
+            if($R && is_array($R) && isset($R['access_token'])) {
                 $expires = 100;
                 if(isset($R['expires_in'])) $expires = $R['expires_in'] -5;
                 $R['expires'] = time()+$expires;
@@ -365,7 +365,7 @@ class Api
         }
         $tokenId = (isset($R['token_id'])) ?$R['token_id'] :null;
         $R = $this->tokenRequest($n, 'refresh_token', $exception);
-        if($R && isset($R['access_token'])) {
+        if($R && is_array($R) && isset($R['access_token'])) {
             if(!isset($R['expires'])) {
                 $expires = 100;
                 if(isset($R['expires_in'])) $expires = $R['expires_in'] -5;
@@ -387,7 +387,7 @@ class Api
         return $R;
     }
 
-    public function tokenRequest(?string $n='', $grant_type='client_credentials', $exception=true): ?array
+    public function tokenRequest(?string $n='', $grant_type='client_credentials', $exception=true): array|string|null
     {
         if(!is_string($n)) $n = (string)$n;
         // try to fetch a new access_token based on the refresh token
@@ -1690,7 +1690,7 @@ class Api
         return S::$variables['timestamp'][$cn];
     }
 
-    protected function _exec($conn, $decode=null, $disconnect=null)
+    protected function _exec($conn, $decode=null, $disconnect=null): string|array|null
     {
         if($this->config('ratelimit')) {
             $this->ratelimitPreExec($conn, $decode, $disconnect);
