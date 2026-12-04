@@ -50,7 +50,6 @@ class UserInfoController extends ResourceController implements UserInfoControlle
 
         $token = $this->getToken();
         $claims = $this->userClaimsStorage->getUserClaims($token['user_id'], $token['scope']);
-        S::log(__METHOD__, $token, $claims);
         // The sub Claim MUST always be returned in the UserInfo Response.
         // http://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse
         $claims += array(
