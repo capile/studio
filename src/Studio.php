@@ -1365,7 +1365,7 @@ class Studio
         }
         if (!isset($pager['pages'])) {
             $firstp = ($pager['page'] > ceil($maxpages * .5)) ?
-                    ($pager['page'] - ceil($maxpages * .5)) : (1);
+                    ($pager['page'] - (int)ceil($maxpages * .5)) : (1);
             if ($firstp + $maxpages > $pager['last-page']) {
                 $firstp = $pager['last-page'] - $maxpages + 1;
             }
@@ -1966,7 +1966,7 @@ class Studio
         }
         $return = '';
         for ($i = 1; $number >= 0 && $i < 10; $i++) {
-            $return = chr((int) (0x41 + floor($number % (26 ** $i) / (26 ** ($i - 1))))) . $return;
+            $return = chr((int) (0x41 + (int)floor($number % (26 ** $i) / (26 ** ($i - 1))))) . $return;
             $number -= 26 ** $i;
         }
         return $uppercase ? $return : strtolower($return);
@@ -1991,7 +1991,7 @@ class Studio
         $units = array('B', 'Kb', 'Mb', 'Gb', 'Tb');
 
         $bytes = max($bytes, 0);
-        $pow = floor(($bytes ? log($bytes) : 0) / log(1024));
+        $pow = (int)floor(($bytes ? log($bytes) : 0) / log(1024));
         $pow = min($pow, count($units) - 1);
 
         $bytes /= pow(1024, $pow);
@@ -3177,7 +3177,7 @@ class Studio
             $used = ceil(memory_get_peak_usage() * 0.000001);
             if($m===true) $m=$used;
             if($allowLessMemory || $used + $m > $mem) {
-                $mem = ceil($used + $m);
+                $mem = (int)ceil($used + $m);
                 ini_set('memory_limit', $mem.'M');
                 if($s) {
                     $s .= "\tincreased memory limit to ".$mem.'M';

@@ -347,7 +347,7 @@ class Collection implements ArrayAccess, Countable, Iterator
     public function paginate($hpp=20, $renderMethod=null, $renderArgs=array(), $pagesOnTop=false, $pagesOnBottom=true): string
     {
         $page = 1;
-        $pages = ceil($this->_count/$hpp);
+        $pages = (int)ceil($this->_count/$hpp);
         if(($get=App::request('get', S::$pageParam)) && is_numeric($get)) {
             $page = (int)$get;
             if($page<1) $page=1;

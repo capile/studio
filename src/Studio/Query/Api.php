@@ -676,8 +676,7 @@ class Api
             }
             if(!is_null($this->_offset) && $this->_offset>0) {
                 if(($k=$this->config('pageOffset')) && ($c=$this->config('limitCount'))) {
-                    $page = $this->_offset / $c;
-                    if(!is_int($page)) $page = ceil($page);
+                    $page = (int) ceil($this->_offset / $c);
                     if($c=$this->config('startPage')) $page += (int)$c; 
                     $qs = static::urlParam($qs, [$k=>$page]);
                 } else if($k = $this->config('offset')) {
@@ -1814,9 +1813,9 @@ class Api
                     }
                     if(S::$log > 0) S::log('[INFO] Ratelimit: sleeping '.$toDelay.' seconds before next API call'.$strategyTo.'. Resets to '.$R['limit'].' at '.S::date($R['reset']));
                     if($toDelay > 1) {
-                        sleep(ceil($toDelay));
+                        sleep((int)ceil($toDelay));
                     } else {
-                        usleep($toDelay * 1000000);
+                        usleep((int)$toDelay * 1000000);
                     }
                 }
             }
@@ -1850,7 +1849,7 @@ class Api
                 if(S::$log > 0) S::log('[INFO] Ratelimit exceeded: retrying request.', $this->response);
                 if(!$this->config('ratelimitDelay')) {
                     if(S::$log > 0) S::log('[INFO] Ratelimit: sleeping '.$expires.' seconds before next API call'.$strategyTo.'. Resets to '.$R['limit'].' at '.S::date($R['reset']));
-                    sleep($expires);
+                    sleep((int)$expires);
                 }
                 $this->exec($conn, $decode, $disconnect);
             }
