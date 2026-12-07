@@ -624,7 +624,7 @@ class Api
 
     public function buildQuery(bool $count=false): string
     {
-        $url = $this->_url;
+        $url = (string)$this->_url;
         $qs = '';
         if($p=strpos($url, '?')) {
             $qs = substr($url, $p);
