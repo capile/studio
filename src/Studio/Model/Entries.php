@@ -992,7 +992,7 @@ class Entries extends Model
         if($isPage && $burl===static::$indexFile && basename($source)===$burl.'.'.$ext) {
             $url = substr($url, 0, strlen($url) - strlen(static::$indexFile));
         }
-        $t = date('Y-m-d\TH:i:s', filemtime($page));
+        $t = date('Y-m-d\TH:i:s', ($m=filemtime($page)) ?$m :(int)S_TIMESTAMP);
         $d = [
             'id'  => $id,
             //'id'=>S::hash($id, null, 'uuid'),
@@ -1008,7 +1008,7 @@ class Entries extends Model
         }
         if($extAttr) {
             $d['title'] = str_replace(['_', '-'], ' ', basename($url));
-            $d['created'] = date('Y-m-d\TH:i:s', filectime($page));
+            if($m=filectime($page)) $d['created'] = date('Y-m-d\TH:i:s', $m);
             $d['__skip_timestamp_created'] = true;
             $d['__skip_timestamp_updated'] = true;
         }

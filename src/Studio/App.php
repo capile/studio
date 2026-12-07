@@ -674,18 +674,6 @@ class App
                        //|| file_exists($f=dirname(S_ROOT).'/'.$n0.'/dist/'.str_replace('.', '/', $n).'.'.$from)
                        //|| file_exists($f=S_PROJECT_ROOT.'/node_modules/'.$n.'/package.json')
                     ) {
-                        /*
-                        if(substr($f, -13)=='/package.json') {
-                            if(($pkg = json_decode(file_get_contents($f), true)) && isset($pkg['main']) && substr($pkg['main'], -1*strlen($to))==$to && file_exists($f2=S_PROJECT_ROOT.'/node_modules/'.$n.'/'.$pkg['main'])) {
-                                $f = $f2;
-                            } else {
-                                unset($src[$i], $f);
-                                continue;
-                            }
-                            unset($f2, $pkg);
-                        }
-                        */
-
                         $src[$i]=$f;
                         if($t===null) {
                             $t =  S::$assetsUrl.'/'.S::slug($n).'.'.$to;

@@ -297,7 +297,7 @@ class Schema implements ArrayAccess
         $fname = S::slug(str_replace('\\', '_', $ref), '_', true);
         foreach(static::$schemaDir as $dir) {
             if(file_exists($f=$dir.'/'.$fname.'.json')) {
-                if($d=json_decode(file_get_contents($f), true, 512)) {
+                if($d=json_decode((string)file_get_contents($f), true, 512)) {
                     $src = $src ?S::mergeRecursive($src, $d) :$d;
                 } else {
                     S::log('[WARNING] Could not parse json file '.$f.': '.json_last_error_msg());
