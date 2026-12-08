@@ -2402,7 +2402,7 @@ class Field extends SchemaObject
                     } else {
                         $s .= $b.'<a href="'.S::xml($link).'">'.S::xml($fname).$h.'</a>'.$a;
                     }
-                } elseif (file_exists($f=$uploadDir.'/'.$fname) || ($this->bind && method_exists($M=$this->getModel(), $m='get'.S::camelize($this->bind, true).'File') && file_exists($f=$M->$m()))) { //Compatibilidade com dados de framework anteriores
+                } elseif (file_exists($f=$uploadDir.'/'.$fname) || ($this->bind && method_exists($M=$this->getModel(), $m='get'.S::camelize($this->bind, true).'File') && ($f=$M->$m()) && file_exists($f))) {
                     $hash = $prefix.md5($fname);
                     $link = $url.$hash.'='.urlencode($fname);
                     if(App::request('get', $hash)==$fname) {
