@@ -267,7 +267,7 @@ class Index extends Model
         if(!$II) $II = Apis::find(['id'=>$id],1);
         $lmod = null;
 
-        if(!$II) {
+        if(!$II || !$II->indexed) {
             $II = Apis::replace([
                 'id'=>$id,
                 'title'=>(isset($a['label'])) ?$a['label'] :$cn::label(),

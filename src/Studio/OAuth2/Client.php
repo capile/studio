@@ -195,20 +195,24 @@ class Client extends SchemaObject
     {
         $token = null;
         // fetch the correct token (check scope, issuer and client_id)
-        if($A=Storage::find(['type'=>'authorization', 'token'=>$this->id])) {
-            foreach($A as $o) {
-                if(!isset($o['options'])) continue;
-                $d = (is_array($o['options'])) ?$o['options'] :S::unserialize($o['options'], 'json');
-                if(!$d) continue;
+        if($A=Storage::find(['type'=>'authorization', 'token'=>$this->id], false)) {
+            foreach($A as $i=>$o) {
+                if($d=$o->options) {
+                    if(!is_array($d)) $d = S::unserialize($d, 'json');
+                }
+                if(!$d) {
+                    unset($A[$i], $i, $o, $d);
+                    continue;
+                }
                 $expired = null;
                 $expires_in = null;
                 $t = null;
+                if(!isset($d['expires_at']) && isset($d['expires']) && $d['expires']) $d['expires_at'] = $d['expires'];
                 if(isset($d['expires_at'])) {
                     $t= $d['expires_at'];
                     if(!is_numeric($t)) $t=S::strtotime($t);
-
                 } else if(isset($d['expires_in'])) {
-                    $t = (int)$d['expires_in'] + S::strtotime($this->updated);
+                    $t = (int)$d['expires_in'] + (($o->updated) ?S::strtotime($o->updated) :time());
                 }
                 if($t) {
                    if($t<S_TIME) $expired = true;
@@ -220,19 +224,22 @@ class Client extends SchemaObject
                 if($expired || $expires_in < $ttl) {
                     if(isset($d['refresh_token'])) {
                         S::log('[INFO] Refreshing token for '.$this->id, $d);
-                        $token = $this->refreshToken($d['refresh_token'], Storage::fetch('authorization', $o['id'], false));
+                        $token = $this->refreshToken($d['refresh_token'], $o);
                         if($token) {
-                             $token = ((isset($o['token_type'])) ?$o['token_type'] :'Bearer').' '.$token;
+                             $token = ((isset($d['token_type'])) ?$d['token_type'] :'Bearer').' '.$token;
                         }
                         break;
                     }
                 }
 
                 if(!$token && $d && isset($d['access_token'])) {
-                    $token = ((isset($o['token_type'])) ?$o['token_type'] :'Bearer').' '.$d['access_token'];
+                    $token = ((isset($d['token_type'])) ?$d['token_type'] :'Bearer').' '.$d['access_token'];
+                    unset($A[$i], $i, $o, $d);
                     break;
                 }
+                unset($A[$i], $i, $o, $d);
             }
+            unset($A);
         } else {
             S::log('[INFO] Could not find authorization token for '.$this->id.'. Maybe try to reconnect?');
         }
