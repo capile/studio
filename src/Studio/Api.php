@@ -2681,12 +2681,15 @@ class Api extends SchemaObject
                 $groupBy = $g['group-by'];
             }
         }
-        $scope = (isset($g['axis'])) ?$g['axis'] :$n;
+        if(isset($g['scope'])) $scope = $g['scope'];
+        else if(isset($g['axis'])) $scope = $g['axis'];
+        else $scope = $n;
         $x = null;
         $pivot = (isset($g['pivot'])) ?$g['pivot'] :null;
+        $datalist = (isset($g['data-format']));
         if(is_array($scope) && is_string($groupBy)) {
-            if(!$pivot) $G['data']['x']='_x';
-            $scope['_x'] = (strpos($groupBy, ' ')) ?$groupBy :$groupBy.' _x';
+            if(!$pivot && !$datalist) $G['data']['x']='_x';
+            if(!$datalist) $scope['_x'] = (strpos($groupBy, ' ')) ?$groupBy :$groupBy.' _x';
             if($pivot && !isset($scope[$pivot])) {
                 $pivot = '_x';
             }
@@ -2718,6 +2721,9 @@ class Api extends SchemaObject
                         if(!isset($G['data']['columns'][$i])) $G['data']['columns'][$i] = [$l];
                         $G['data']['columns'][$i][]=$v;
                     }
+                } else if(isset($g['data-format'])) {
+                    if(!isset($G['data'])) $G['data'] = [];
+                    $G['data'][] = $d;
                 } else if(isset($g['columns'])) {
                     foreach($g['columns'] as $ck=>$ca) {
                         if(!isset($d[$ck])) continue;

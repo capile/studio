@@ -69,6 +69,12 @@ if(!isset($action)) $action = $Api['action'];
             echo $buttons; 
         ?></div><?php endif;
 
+        if(isset($list) && ($g=$Api->renderGraph())):
+            ?><div class="<?php echo $Api->config('attrGraphClass'); ?>"><?php
+                echo $g;
+            ?></div><?php
+        endif;
+
         if(isset($list)) {
             // list counter
             if(isset($searchForm)) {
