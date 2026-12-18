@@ -3040,15 +3040,17 @@ class Field extends SchemaObject
         if(S::isempty($oValue)) {
             if(!is_array($oValue)) $oValue = [];
         } else if (!is_array($oValue)) {
-            if($this->serialize) {
-                $unserialized=S::unserialize($oValue, $this->serialize);
-                if(S::isempty($unserialized) && var_export($unserialized, true)!=$oValue) {
-                    $oValue = preg_split('/\s*\,\s*/', $oValue);
+            if(is_string($oValue)) {
+                if($this->serialize) {
+                    $unserialized=S::unserialize($oValue, $this->serialize);
+                    if(S::isempty($unserialized) && var_export($unserialized, true)!=$oValue) {
+                        $oValue = preg_split('/\s*\,\s*/', $oValue);
+                    } else {
+                        $oValue = $unserialized;
+                    }
                 } else {
-                    $oValue = $unserialized;
+                    $oValue = preg_split('/\s*\,\s*/', (string) $oValue);
                 }
-            } else {
-                $oValue = preg_split('/\s*\,\s*/', (string) $oValue);
             }
             if (!is_array($oValue)) {
                 $oValue = array($oValue);

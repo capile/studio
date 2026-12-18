@@ -91,7 +91,7 @@ class Index extends Model
             }
         }
         if($p=Cache::get(static::$pidKey)) {
-            S::log('[WARNING] Another process is indexing (for '.substr(S_TIME - $p, 0, 5).'s), please wait.');
+            S::log('[WARNING] Another process is indexing (for '.substr((string)(S_TIME - $p), 0, 5).'s), please wait.');
             return;
         }
         Cache::set(static::$pidKey, S_TIME, 60);

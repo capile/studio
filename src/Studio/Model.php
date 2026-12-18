@@ -2556,7 +2556,7 @@ class Model implements ArrayAccess, Iterator, Countable
             $I->setUrl(S::scriptName(true).'/'.$fd['interface']);
             $v = $I->preview();
             $xmlEscape = false;
-        } else if(isset($fd['type']) && $fd['type']=='file' && isset($fd['accept']['inline-preview']) && $fd['accept']['inline-preview'] && ($f=Image::base64Data($this[$fn]))) {
+        } else if(isset($fd['type']) && $fd['type']=='file' && isset($fd['accept']['inline-preview']) && $fd['accept']['inline-preview'] && ($v=$this[$fn]) && ($f=Image::base64Data($v))) {
             $v = '<img src="'.((is_array($f))?(implode('" /><img src="', $f)):($f)).'" />';
             $xmlEscape = false;
         } else if(isset($fd['type']) && $fd['type']=='bool') {

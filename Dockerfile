@@ -1,9 +1,8 @@
-## tecnodesign/studio:v2-dev
-# docker pull dhi.io/php:8-alpine-dev
+## tecnodesign/studio:v2
 
-FROM dhi.io/alpine-base:3.24-dev AS bin
+FROM dhi.io/alpine-base:3.23-dev AS bin
 
-FROM php:8.5.13-fpm-alpine3.24 AS ext
+FROM php:8.5.14-fpm-alpine AS ext
 RUN apk add curl curl-dev --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main \
     && \
     apk add --no-cache --update --virtual .deps $PHPIZE_DEPS \
@@ -97,7 +96,7 @@ RUN apk add curl curl-dev --repository=https://dl-cdn.alpinelinux.org/alpine/edg
     sed -E \
         -e 's/^error_log.*/error_log = \/dev\/stderr/' \
         -i /usr/local/etc/php-fpm.conf
-FROM dhi.io/php:8.5.13-alpine-dev AS builder
+FROM dhi.io/php:8.5.14-alpine3.23-dev AS builder
 COPY --from=bin /bin /bin
 COPY --from=bin /sbin /sbin
 RUN apk upgrade --update \
@@ -197,8 +196,8 @@ RUN cd /var/www/studio \
     apk --purge del apk-tools curl tar yarn zip \
     && \
     rm -f /usr/bin/pear* /usr/bin/pecl /usr/bin/phar* /usr/bin/phpize
-FROM dhi.io/php:8.5.13-alpine-fpm AS src
-FROM dhi.io/php:8.5.13-alpine-fpm
+FROM dhi.io/php:8.5.14-alpine3.23-fpm AS src
+FROM dhi.io/php:8.5.14-alpine3.23-fpm
 COPY --from=builder /bin /bin
 COPY --from=builder /var/www /var/www
 COPY --from=builder /usr /usr
